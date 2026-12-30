@@ -13,37 +13,38 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#07031a;--bg2:#0d0626;--panel:#1b0f42;--panel2:#271457;--panel3:#2e1a63;--lime:#b7f34d;--txt:#f7f2ff;--mut:#b9a8dd;--pink:#f472b6;--stage:#24165e;--radius:26px}
+:root{--bg:#e3dcff;--surface:#ffffff;--panel:#ffffff;--panel2:#efeaff;--panel3:#e3dcff;--lime:#b8f135;--txt:#180d3d;--mut:#4f4485;--accent:#6d28d9;--ink:#170f36;--pink:#d6336c;--stage:#3b2a72;--radius:26px;--line:#d8ccff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0621;--surface:#1b0f42;--panel:#1b0f42;--panel2:#271457;--panel3:#2e1a63;--txt:#f7f2ff;--mut:#b9a8dd;--line:#2a1760;--stage:#24165e}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
-body{padding:0 14px 104px;max-width:1180px;margin:0 auto;background:radial-gradient(900px 520px at 50% -120px,#1d0f4d 0,var(--bg) 58%)}
-.marquee{margin:0 -14px;padding:7px 0 6px;overflow:hidden;white-space:nowrap;font-weight:950;letter-spacing:.4px;font-size:13px;text-transform:uppercase;border-bottom:1px solid #241457;color:#fff}
+body{padding:0 14px 104px;max-width:1180px;margin:0 auto;background:var(--bg);touch-action:pan-x pan-y;overflow-x:clip}
+.marquee{margin:0 -14px;padding:7px 0 6px;overflow:hidden;white-space:nowrap;font-weight:950;letter-spacing:.4px;font-size:12px;text-transform:uppercase;background:var(--ink);color:#fff}
 .marquee span{display:inline-block;animation:marq 28s linear infinite}
 @keyframes marq{to{transform:translateX(-50%)}}
-header{text-align:center;padding:14px 0 4px}
+header{text-align:center;padding:14px 0 4px;color:var(--txt)}
 h1{display:inline;font-size:27px;margin:0;letter-spacing:.5px;text-transform:uppercase;font-weight:950}
 .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
 #dateLine{display:inline;font-size:17px;margin-left:8px}
 .xp-pill{display:flex;justify-content:center;margin:12px 0 16px}
-.xp-pill span{background:var(--panel);border:1px solid #2e1a63;border-radius:999px;padding:9px 18px;font-weight:900}
+.xp-pill span{background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-weight:900;font-size:13px}
 .xp-pill b{color:var(--lime)}
-.card{background:linear-gradient(145deg,#211052,#170a3d);border:1px solid #2a1760;border-radius:var(--radius);padding:16px;margin:12px 0}
-.pill{display:inline-block;background:var(--panel2);border:1px solid #3a2280;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 8px 24px #180d3d14}
+.pill{display:inline-block;background:var(--surface);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;text-transform:uppercase}
 .pill.lime{background:var(--lime);color:#1a2b05;border-color:var(--lime)}
 button{font:inherit;border:0;cursor:pointer}
 .btn{background:var(--lime);color:#1a2b05;font-weight:900;border-radius:999px;padding:10px 18px}
-.btn.ghost{background:var(--panel2);color:var(--txt)}
+.btn.ghost{background:var(--surface);color:var(--txt);border:1px solid var(--line)}
 .btn.small{padding:7px 13px;font-size:14px}
-input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px solid #3d2480;border-radius:12px;padding:10px 12px}
+input,select{font:inherit;background:var(--surface);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .tab{display:none}.tab.on{display:block}
-#dock{position:fixed;left:0;right:0;bottom:0;background:#150a38f5;backdrop-filter:blur(14px);border-top:1px solid #2a1760;display:flex;justify-content:center;gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));z-index:50}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));z-index:50}
 #dock button{background:transparent;color:var(--mut);font-weight:800;font-size:12px;padding:7px 18px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px}
-#dock button.on{background:var(--lime);color:#1a2b05}
+#dock button.on{background:var(--accent);color:#fff;box-shadow:0 8px 20px #6d28d955}
 #dock .ic{font-size:19px;line-height:1;font-weight:400}
 .hoy-top{display:grid;gap:18px;align-items:start}
-.yday{display:flex;gap:18px;align-items:center;min-height:178px;background:linear-gradient(135deg,#24105e,#170a3d)}
+.yday{display:flex;gap:18px;align-items:center;min-height:178px;background:linear-gradient(135deg,#24105e,#3b105e 55%,#5e1030);color:#fff;border:0}
 .yday .cloud{font-size:92px;line-height:1;filter:drop-shadow(0 10px 18px #0008)}
-.yday .lab{color:var(--mut);font-weight:900;letter-spacing:1.2px;font-size:13px;text-transform:uppercase}
+.yday .lab{color:#cfc3ff;font-weight:900;letter-spacing:1.2px;font-size:13px;text-transform:uppercase}
 .yday .big{font-size:27px;font-weight:950;margin:7px 0 12px}
 .emo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 6px;margin-top:12px}
 .emo{background:transparent;color:var(--txt);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;position:relative;padding:2px}
@@ -59,31 +60,31 @@ input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px s
 .battle-t{display:flex;align-items:center;gap:14px;text-align:center;font-weight:950;letter-spacing:1px;margin-top:16px;text-transform:uppercase}
 .battle-t:before,.battle-t:after{content:"";height:3px;flex:1;border-radius:99px;background:linear-gradient(90deg,transparent,#4c2a9e)}
 .battle-t:after{background:linear-gradient(90deg,#4c2a9e,transparent)}
-.hours-pill{display:inline-flex;gap:8px;align-items:center;background:var(--panel);border:1px solid #3a2280;color:var(--txt);border-radius:999px;padding:9px 16px;font-weight:800;margin-top:12px}
-.habit{display:flex;align-items:center;gap:11px;background:linear-gradient(145deg,#1d0f47,#150a38);border:1px solid #28145e;border-radius:18px;padding:9px 13px;margin:8px 0;width:100%;text-align:left;color:var(--txt);min-height:58px}
-.habit .ic{width:40px;height:40px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:21px;flex:none}
-.habit.done{background:#2c4a12}.habit.done .nm{text-decoration:line-through;opacity:.75}
+.hours-pill{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);color:var(--txt);box-shadow:0 6px 18px #180d3d12;border-radius:999px;padding:9px 16px;font-weight:800;margin-top:12px}
+.habit{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px #180d3d10;border-radius:18px;padding:9px 13px;margin:8px 0;width:100%;text-align:left;color:var(--txt);min-height:58px}
+.habit .ic{width:48px;height:48px;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:21px;flex:none}
+.habit.done{background:#eefbd8}.habit.done .nm{text-decoration:line-through;opacity:.75}
 .habit .xp{margin-left:auto;color:var(--lime);font-weight:900;flex:none}
 .cat-h{display:flex;align-items:center;gap:8px;margin:22px 0 4px}
 .cat-h h2{margin:0;font-size:24px;text-transform:uppercase;font-weight:950;letter-spacing:.4px}
 .cat-h .count{color:var(--mut);font-weight:900}
 .cat-h .sp{flex:1}
-.iconbtn{background:var(--panel2);color:var(--txt);border-radius:12px;padding:7px 11px;font-weight:700}
-#bubble{background:#ffffffeb;color:#1d0f3d;border-radius:20px;padding:13px 18px;font-weight:950;text-align:center;margin:8px auto 12px;max-width:760px;box-shadow:0 10px 28px #0007;font-size:17px}
-#stage{position:relative;border-radius:30px;overflow:hidden;background:var(--stage);height:430px;width:100%}
+.iconbtn{background:var(--surface);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:7px 11px;font-weight:700}
+#bubble{background:#ffffffd9;backdrop-filter:blur(10px);color:#1d0f3d;border-radius:20px;padding:13px 18px;font-weight:950;text-align:center;margin:8px auto 12px;max-width:760px;box-shadow:0 10px 28px #0007;font-size:17px}
+#stage{position:relative;border-radius:32px;overflow:hidden;background:var(--stage);height:496px;width:100%;box-shadow:0 18px 42px #180d3d33}
 #stage canvas{display:block;touch-action:none;margin:0 auto}
 .zoomctl{display:none}
 .pet-head{text-align:center;margin-top:16px}
 .pet-head .row{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
 #petName{font-size:30px;font-weight:950;letter-spacing:.5px}
-.progress{height:15px;background:var(--panel2);border-radius:999px;overflow:hidden;max-width:760px;margin:13px auto 7px}
+.progress{height:15px;background:#d8ccff;border-radius:999px;overflow:hidden;max-width:760px;margin:13px auto 7px}
 .progress>div{height:100%;background:repeating-linear-gradient(45deg,var(--lime) 0 12px,#9be33a 12px 24px);transition:width .5s}
 .rail{display:flex;gap:9px;overflow-x:auto;padding:8px 2px;scrollbar-width:none;max-width:100%}
 .rail::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--panel2);color:var(--txt);border-radius:999px;padding:9px 15px;font-weight:800}
-.chip.on{background:var(--lime);color:#1a2b05}
-.chip.done{background:#2c4a12}
-.item{flex:none;width:104px;background:var(--panel);border:2px solid transparent;border-radius:18px;padding:12px 8px;color:var(--txt);text-align:center}
+.chip{flex:none;background:var(--surface);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 15px;font-weight:800}
+.chip.on{background:var(--accent);color:#fff}
+.chip.done{background:var(--lime);color:#1a2b05}
+.item{flex:none;width:104px;background:var(--surface);border:2px solid transparent;border-radius:18px;padding:12px 8px;color:var(--txt);text-align:center}
 .item .ic{font-size:32px}.item .nm{font-weight:700;font-size:13px;margin-top:5px}
 .item .st{font-size:11px;color:var(--mut);margin-top:3px}
 .item.eq{border-color:var(--lime)}.item.lock{opacity:.45}
@@ -101,13 +102,13 @@ input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px s
   .emo .face{width:58px;height:58px;font-size:30px}
   .emo{font-size:12px}
   .grid2{grid-template-columns:1.25fr .75fr;align-items:start}
-  #stage{height:560px}
+  #stage{height:672px}
   .habit-grid{grid-template-columns:1fr 1fr}
   .habit{min-height:60px;font-size:16px}
   .item{width:118px}.item .ic{font-size:38px}
   #dock button{font-size:13px;padding:8px 24px;min-width:96px}
 }
-@media(max-width:560px){.yday .cloud{font-size:70px}.yday .big{font-size:22px}#stage{height:390px}#dock button{min-width:68px;padding:7px 10px}}
+@media(max-width:560px){.yday .cloud{font-size:70px}.yday .big{font-size:22px}#stage{height:496px}#dock button{min-width:68px;padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -286,8 +287,9 @@ function renderHoy(){
   }).join('')+(()=>{const hs=S.habits.filter(h=>!S.cats.find(c=>c.id===h.cat));return hs.length?'<div class="cat-h"><h2>Sin tipo</h2></div><div class="habit-grid">'+hs.map(h=>habitBtn(h)).join('')+'</div>':''})();
   bindHabits($('todayHabits'));
 }
-function habitBtn(h){const done=!!day().done[h.id];
-  return `<button class="habit ${done?'done':''}" data-habit="${h.id}"><span class="ic">${esc(h.ic||'⭐')}</span><span class="nm"><strong>${esc(h.nm)}</strong></span><span class="xp">${done?'✓ +8':'8 XP'}</span></button>`}
+const HABIT_COLORS=['#6d28d9','#00a896','#38bdf8','#2563eb','#ff4d2e','#d6336c','#ffb800','#16a34a'];
+function habitBtn(h){const done=!!day().done[h.id];const ci=Math.abs([...h.id].reduce((a,c)=>a+c.charCodeAt(0),0))%HABIT_COLORS.length;
+  return `<button class="habit ${done?'done':''}" data-habit="${h.id}"><span class="ic" style="background:${HABIT_COLORS[ci]}">${esc(h.ic||'⭐')}</span><span class="nm"><strong>${esc(h.nm)}</strong></span><span class="xp">${done?'✓ +8':'8 XP'}</span></button>`}
 function bindHabits(root){root.querySelectorAll('[data-habit]').forEach(b=>b.onclick=e=>toggleHabit(b.dataset.habit,e))}
 function toggleHabit(id,e){const d=day(),h=S.habits.find(x=>x.id===id);
   if(d.done[id]){delete d.done[id];S.xp=Math.max(0,S.xp-8)}else{d.done[id]=Date.now();S.xp+=8;
