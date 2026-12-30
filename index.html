@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Habits2.0</title>
-<meta name="theme-color" content="#120826">
+<meta name="theme-color" content="#07031a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,108 +13,142 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#120826;--panel:#1d0f3d;--panel2:#271457;--lime:#b6f34c;--txt:#f5f0ff;--mut:#b9a8dd;--pink:#f472b6}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07031a;--bg2:#0d0626;--panel:#1b0f42;--panel2:#271457;--panel3:#2e1a63;--lime:#b7f34d;--txt:#f7f2ff;--mut:#b9a8dd;--pink:#f472b6;--stage:#24165e;--radius:26px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
-body{padding:14px 14px 96px;max-width:1180px;margin:0 auto}
-h1{font-size:30px;margin:4px 0 2px;letter-spacing:.5px;text-transform:uppercase}
+body{padding:0 14px 104px;max-width:1180px;margin:0 auto;background:radial-gradient(900px 520px at 50% -120px,#1d0f4d 0,var(--bg) 58%)}
+.marquee{margin:0 -14px;padding:7px 0 6px;overflow:hidden;white-space:nowrap;font-weight:950;letter-spacing:.4px;font-size:13px;text-transform:uppercase;border-bottom:1px solid #241457;color:#fff}
+.marquee span{display:inline-block;animation:marq 28s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+header{text-align:center;padding:14px 0 4px}
+h1{display:inline;font-size:27px;margin:0;letter-spacing:.5px;text-transform:uppercase;font-weight:950}
 .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
-.card{background:var(--panel);border-radius:22px;padding:16px;margin:12px 0}
-.pill{display:inline-block;background:var(--panel2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
-.pill.lime{background:var(--lime);color:#1a2b05}
+#dateLine{display:inline;font-size:17px;margin-left:8px}
+.xp-pill{display:flex;justify-content:center;margin:12px 0 16px}
+.xp-pill span{background:var(--panel);border:1px solid #2e1a63;border-radius:999px;padding:9px 18px;font-weight:900}
+.xp-pill b{color:var(--lime)}
+.card{background:linear-gradient(145deg,#211052,#170a3d);border:1px solid #2a1760;border-radius:var(--radius);padding:16px;margin:12px 0}
+.pill{display:inline-block;background:var(--panel2);border:1px solid #3a2280;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;text-transform:uppercase}
+.pill.lime{background:var(--lime);color:#1a2b05;border-color:var(--lime)}
 button{font:inherit;border:0;cursor:pointer}
-.btn{background:var(--lime);color:#1a2b05;font-weight:800;border-radius:999px;padding:10px 18px}
+.btn{background:var(--lime);color:#1a2b05;font-weight:900;border-radius:999px;padding:10px 18px}
 .btn.ghost{background:var(--panel2);color:var(--txt)}
 .btn.small{padding:7px 13px;font-size:14px}
 input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px solid #3d2480;border-radius:12px;padding:10px 12px}
 .tab{display:none}.tab.on{display:block}
-#dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:#1d0f3df2;border-radius:26px;display:flex;justify-content:space-around;padding:8px;z-index:50;max-width:760px;margin:0 auto}
-#dock button{background:transparent;color:var(--mut);font-weight:700;font-size:13px;padding:9px 14px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#dock{position:fixed;left:0;right:0;bottom:0;background:#150a38f5;backdrop-filter:blur(14px);border-top:1px solid #2a1760;display:flex;justify-content:center;gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));z-index:50}
+#dock button{background:transparent;color:var(--mut);font-weight:800;font-size:12px;padding:7px 18px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px}
 #dock button.on{background:var(--lime);color:#1a2b05}
-#dock .ic{font-size:20px;line-height:1}
-.emo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.emo{background:transparent;color:var(--txt);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;position:relative;padding:2px}
-.emo .face{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:inset -6px -8px 14px #0003,inset 6px 8px 12px #fff4}
-.emo .n{position:absolute;top:-2px;right:2px;background:#000;color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;font-weight:800}
-.bar{height:26px;border-radius:999px;overflow:hidden;display:flex;background:var(--panel2);position:relative;margin:8px 0}
+#dock .ic{font-size:19px;line-height:1;font-weight:400}
+.hoy-top{display:grid;gap:18px;align-items:start}
+.yday{display:flex;gap:18px;align-items:center;min-height:178px;background:linear-gradient(135deg,#24105e,#170a3d)}
+.yday .cloud{font-size:92px;line-height:1;filter:drop-shadow(0 10px 18px #0008)}
+.yday .lab{color:var(--mut);font-weight:900;letter-spacing:1.2px;font-size:13px;text-transform:uppercase}
+.yday .big{font-size:27px;font-weight:950;margin:7px 0 12px}
+.emo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 6px;margin-top:12px}
+.emo{background:transparent;color:var(--txt);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;position:relative;padding:2px}
+.emo .face{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;box-shadow:inset -7px -9px 15px #0004,inset 7px 9px 13px #fff5,0 5px 12px #0006}
+.emo .n{position:absolute;top:-3px;right:2px;background:#0a0620;color:#fff;border:1px solid #3a2280;border-radius:999px;font-size:11px;padding:1px 6px;font-weight:900}
+.bar{height:24px;border-radius:999px;display:flex;background:var(--panel2);position:relative;margin:8px 30px;overflow:visible}
 .bar>div{height:100%;transition:width .5s}
-.bar .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#120826;border-radius:999px;padding:1px 9px;font-weight:900;font-size:12px;animation:pulse 1.2s infinite alternate}
-@keyframes pulse{from{scale:1}to{scale:1.15}}
-.battle-t{text-align:center;font-weight:900;letter-spacing:1px;margin-top:14px}
-.habit{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:13px 15px;margin:9px 0;width:100%;text-align:left;color:var(--txt)}
-.habit .ic{width:44px;height:44px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-size:23px;flex:none}
+.bar>div:first-child{border-radius:999px 0 0 999px}.bar>div:nth-child(2){border-radius:0 999px 999px 0}
+.bar .end{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;z-index:2;box-shadow:0 3px 9px #0008}
+.bar .end.l{left:-30px}.bar .end.r{right:-30px}
+.bar .vs{position:absolute;top:50%;transform:translate(-50%,-50%);background:#120826;border:2px solid #ffffff55;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:950;font-size:12px;z-index:3;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{from{scale:1}to{scale:1.13}}
+.battle-t{display:flex;align-items:center;gap:14px;text-align:center;font-weight:950;letter-spacing:1px;margin-top:16px;text-transform:uppercase}
+.battle-t:before,.battle-t:after{content:"";height:3px;flex:1;border-radius:99px;background:linear-gradient(90deg,transparent,#4c2a9e)}
+.battle-t:after{background:linear-gradient(90deg,#4c2a9e,transparent)}
+.hours-pill{display:inline-flex;gap:8px;align-items:center;background:var(--panel);border:1px solid #3a2280;color:var(--txt);border-radius:999px;padding:9px 16px;font-weight:800;margin-top:12px}
+.habit{display:flex;align-items:center;gap:11px;background:linear-gradient(145deg,#1d0f47,#150a38);border:1px solid #28145e;border-radius:18px;padding:9px 13px;margin:8px 0;width:100%;text-align:left;color:var(--txt);min-height:58px}
+.habit .ic{width:40px;height:40px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:21px;flex:none}
 .habit.done{background:#2c4a12}.habit.done .nm{text-decoration:line-through;opacity:.75}
-.habit .xp{margin-left:auto;color:var(--lime);font-weight:800;flex:none}
-.cat-h{display:flex;align-items:center;gap:8px;margin:20px 0 4px}
-.cat-h h2{margin:0;font-size:20px;text-transform:uppercase}
+.habit .xp{margin-left:auto;color:var(--lime);font-weight:900;flex:none}
+.cat-h{display:flex;align-items:center;gap:8px;margin:22px 0 4px}
+.cat-h h2{margin:0;font-size:24px;text-transform:uppercase;font-weight:950;letter-spacing:.4px}
+.cat-h .count{color:var(--mut);font-weight:900}
 .cat-h .sp{flex:1}
 .iconbtn{background:var(--panel2);color:var(--txt);border-radius:12px;padding:7px 11px;font-weight:700}
-#stage{position:relative;border-radius:26px;overflow:hidden;background:#8a4b21;min-height:340px}
-#stage canvas{display:block;touch-action:none}
-#bubble{position:absolute;top:12px;left:12px;right:12px;background:#ffffffd9;color:#1d0f3d;border-radius:18px;padding:11px 14px;font-weight:800;text-align:center;z-index:3;pointer-events:none}
-.zoomctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:3}
-.zoomctl button{width:42px;height:42px;border-radius:50%;background:#120826cc;color:#fff;font-size:22px;font-weight:900}
-.rail{display:flex;gap:9px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
+#bubble{background:#ffffffeb;color:#1d0f3d;border-radius:20px;padding:13px 18px;font-weight:950;text-align:center;margin:8px auto 12px;max-width:760px;box-shadow:0 10px 28px #0007;font-size:17px}
+#stage{position:relative;border-radius:30px;overflow:hidden;background:var(--stage);height:430px;width:100%}
+#stage canvas{display:block;touch-action:none;margin:0 auto}
+.zoomctl{display:none}
+.pet-head{text-align:center;margin-top:16px}
+.pet-head .row{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
+#petName{font-size:30px;font-weight:950;letter-spacing:.5px}
+.progress{height:15px;background:var(--panel2);border-radius:999px;overflow:hidden;max-width:760px;margin:13px auto 7px}
+.progress>div{height:100%;background:repeating-linear-gradient(45deg,var(--lime) 0 12px,#9be33a 12px 24px);transition:width .5s}
+.rail{display:flex;gap:9px;overflow-x:auto;padding:8px 2px;scrollbar-width:none;max-width:100%}
 .rail::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--panel2);color:var(--txt);border-radius:999px;padding:9px 15px;font-weight:700}
+.chip{flex:none;background:var(--panel2);color:var(--txt);border-radius:999px;padding:9px 15px;font-weight:800}
 .chip.on{background:var(--lime);color:#1a2b05}
 .chip.done{background:#2c4a12}
 .item{flex:none;width:104px;background:var(--panel);border:2px solid transparent;border-radius:18px;padding:12px 8px;color:var(--txt);text-align:center}
 .item .ic{font-size:32px}.item .nm{font-weight:700;font-size:13px;margin-top:5px}
 .item .st{font-size:11px;color:var(--mut);margin-top:3px}
 .item.eq{border-color:var(--lime)}.item.lock{opacity:.45}
-.progress{height:14px;background:var(--panel2);border-radius:999px;overflow:hidden}
-.progress>div{height:100%;background:repeating-linear-gradient(45deg,var(--lime) 0 12px,#9be33a 12px 24px);transition:width .5s}
 .spark{position:fixed;pointer-events:none;z-index:99;font-weight:900;animation:fly .9s ease-out forwards}
 @keyframes fly{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0;filter:blur(3px)}}
-.grid2{display:grid;gap:14px}
+.grid2{display:grid;gap:16px}
+.grid2>*{min-width:0}
+.habit-grid{display:grid;gap:0 14px}
 @media(min-width:900px){
-  body{padding:26px 30px 110px}
-  h1{font-size:42px}
-  .grid2{grid-template-columns:1.15fr .85fr;align-items:start}
-  .emo .face{width:72px;height:72px;font-size:36px}
-  .emo{font-size:14px}
-  #stage{min-height:520px}
-  .habit{padding:17px 19px;font-size:18px}
-  .habit .ic{width:56px;height:56px;font-size:30px}
-  .item{width:128px}.item .ic{font-size:42px}
-  #dock button{font-size:16px;padding:12px 22px}
+  body{padding:0 28px 104px}
+  .marquee{margin:0 -28px}
+  h1{font-size:31px}
+  .hoy-top{grid-template-columns:.92fr 1.35fr;gap:26px}
+  .emo-grid{grid-template-columns:repeat(12,1fr);gap:8px 4px}
+  .emo .face{width:58px;height:58px;font-size:30px}
+  .emo{font-size:12px}
+  .grid2{grid-template-columns:1.25fr .75fr;align-items:start}
+  #stage{height:560px}
+  .habit-grid{grid-template-columns:1fr 1fr}
+  .habit{min-height:60px;font-size:16px}
+  .item{width:118px}.item .ic{font-size:38px}
+  #dock button{font-size:13px;padding:8px 24px;min-width:96px}
 }
+@media(max-width:560px){.yday .cloud{font-size:70px}.yday .big{font-size:22px}#stage{height:390px}#dock button{min-width:68px;padding:7px 10px}}
 </style>
 </head>
 <body>
+<div class="marquee"><span>✦ Arte para mejorarte ✦ Habits 2.0 ✦ Hábitos diarios ✦ Un día a la vez ✦ Arte para mejorarte ✦ Habits 2.0 ✦ Hábitos diarios ✦ Un día a la vez ✦ Arte para mejorarte ✦ Habits 2.0 ✦ Hábitos diarios ✦ Un día a la vez ✦ Arte para mejorarte ✦ Habits 2.0 ✦ Hábitos diarios ✦ Un día a la vez&nbsp;</span></div>
 <header>
-  <h1 id="tabTitle">Hoy</h1>
-  <div class="sub" id="dateLine"></div>
+  <h1 id="tabTitle">Hoy</h1><span class="sub" id="dateLine"></span>
+  <div class="xp-pill"><span id="xpPill"></span></div>
 </header>
 
 <section class="tab on" id="tab-hoy">
-  <div id="yesterday"></div>
-  <div class="battle-t">BATALLA DE EMOCIONES</div>
-  <div class="bar" id="battle1"></div>
-  <div class="emo-grid" id="emoGrid"></div>
-  <div class="battle-t" id="battle2t" style="display:none">BATALLA 2</div>
-  <div class="bar" id="battle2" style="display:none"></div>
-  <div class="card" style="padding:11px 16px"><button class="iconbtn" id="hoursBtn">🕐 Horas</button> <span id="hoursInfo" class="sub" style="margin:0"></span><div id="hoursList" style="display:none;margin-top:8px" class="sub"></div></div>
+  <div class="hoy-top">
+    <div id="yesterday"></div>
+    <div>
+      <div class="battle-t">Batalla de emociones</div>
+      <div class="bar" id="battle1"></div>
+      <div class="emo-grid" id="emoGrid"></div>
+      <div class="battle-t" id="battle2t" style="display:none">Batalla 2</div>
+      <div class="bar" id="battle2" style="display:none"></div>
+      <button class="hours-pill" id="hoursBtn">◷ <span id="hoursInfo"></span>⌄</button>
+      <div id="hoursList" style="display:none;margin-top:8px" class="sub"></div>
+    </div>
+  </div>
   <div id="todayHabits"></div>
 </section>
 
 <section class="tab" id="tab-juego">
   <div class="grid2">
     <div>
+      <div id="bubble">¡Hola! Soy Tricio, tu nubecita curiosa.</div>
       <div id="stage">
-        <div id="bubble">¡Hola! Soy Tricio, tu nubecita curiosa.</div>
         <div class="zoomctl"><button id="zoomOut" aria-label="Alejar">−</button><button id="zoomIn" aria-label="Acercar">+</button></div>
       </div>
-      <div class="card">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <strong id="petName" style="font-size:24px">TRICIO</strong>
+      <div class="pet-head">
+        <div class="row">
+          <strong id="petName">TRICIO</strong>
           <span class="pill lime" id="petLevel"></span>
           <span class="pill" id="petXP"></span>
         </div>
-        <div class="progress" style="margin:12px 0 7px"><div id="evoBar"></div></div>
+        <div class="progress"><div id="evoBar"></div></div>
         <div class="sub" id="evoInfo" style="margin:0"></div>
-        <div style="font-weight:900;margin:14px 0 2px">TOCA UN HÁBITO DE HOY Y TRICIO LO HACE</div>
+        <div style="font-weight:950;margin:14px 0 2px;text-align:left">TOCA UN HÁBITO DE HOY Y TRICIO LO HACE</div>
         <div class="rail" id="gameHabits"></div>
       </div>
     </div>
@@ -130,11 +164,6 @@ input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px s
           <button class="btn ghost small" id="clearLook">Quitar todo</button>
         </div>
       </div>
-      <div class="card">
-        <strong style="font-size:20px">LOGROS Y XP</strong>
-        <div class="sub" id="achInfo" style="margin:8px 0"></div>
-        <div id="achList"></div>
-      </div>
     </div>
   </div>
 </section>
@@ -143,6 +172,11 @@ input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px s
   <div class="grid2">
     <div class="card"><strong style="font-size:20px">ÚLTIMOS 14 DÍAS</strong><div id="anaDays" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px"></div>
     <div class="sub" id="anaInfo" style="margin-top:12px"></div></div>
+    <div class="card">
+        <strong style="font-size:20px">LOGROS Y XP</strong>
+        <div class="sub" id="achInfo" style="margin:8px 0"></div>
+        <div id="achList"></div>
+      </div>
     <div class="card"><strong style="font-size:20px">EMOCIONES</strong><div style="display:flex;gap:16px;align-items:center;margin-top:12px"><canvas id="donut" width="170" height="170"></canvas><div id="donutLegend" class="sub" style="margin:0"></div></div></div>
   </div>
 </section>
@@ -164,10 +198,10 @@ input,select{font:inherit;background:var(--panel2);color:var(--txt);border:1px s
 </section>
 
 <nav id="dock">
-  <button data-tab="hoy" class="on"><span class="ic">☑</span>Hoy</button>
-  <button data-tab="juego"><span class="ic">🎮</span>Juego</button>
-  <button data-tab="analitica"><span class="ic">📊</span>Analítica 3D</button>
-  <button data-tab="habitos"><span class="ic">⚙</span>Hábitos</button>
+  <button data-tab="hoy" class="on"><span class="ic">▣</span>Hoy</button>
+  <button data-tab="juego"><span class="ic">✦</span>Juego</button>
+  <button data-tab="analitica"><span class="ic">▥</span>Analítica</button>
+  <button data-tab="habitos"><span class="ic">☰</span>Hábitos</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -193,7 +227,7 @@ const ITEM_CATS=[
 const ITEMS=[];let _xp=0;
 ITEM_CATS.forEach(([cat,, ,names])=>names.forEach((nm,i)=>{ITEMS.push({id:cat+'-'+i,cat,nm,xp:i===0?0:(_xp+=15)});}));
 const COLORS={'Nube cielo':0xdbeafe,'Menta':0xbbf7d0,'Rosa':0xfbcfe8,'Lila':0xddd6fe,'Melocotón':0xfed7aa,'Limón':0xfef9c3,'Turquesa':0x99f6e4,'Atardecer':0xfda4af,'Galaxia':0xa5b4fc,'Dorado':0xfde68a};
-const BGS={'Terracota':'#8a4b21','Noche':'#1e1b4b','Amanecer':'#9a3412','Bosque':'#14532d','Océano':'#0c4a6e','Galaxia':'#312e81'};
+const BGS={'Terracota':'#8a5a2b','Noche':'#1e1b4b','Amanecer':'#9a3412','Bosque':'#14532d','Océano':'#0c4a6e','Galaxia':'#312e81'};
 function uid(){return Math.random().toString(36).slice(2,9)}
 function todayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function seed(){
@@ -211,24 +245,28 @@ function day(k=todayKey()){if(!S.days[k])S.days[k]={done:{},emo:[],counts:{}};re
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let curTab='hoy',curItemCat='gafas';
-const TITLES={hoy:'Hoy',juego:'Juego',analitica:'Analítica 3D',habitos:'Hábitos'};
+const TITLES={hoy:'Hoy',juego:'Juego',analitica:'Analítica',habitos:'Hábitos'};
 document.querySelectorAll('#dock button').forEach(b=>b.onclick=()=>{curTab=b.dataset.tab;
   document.querySelectorAll('#dock button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+curTab));
   $('tabTitle').textContent=TITLES[curTab];window.scrollTo(0,0);
-  if(curTab==='juego'){init3D();resize3D()} if(curTab==='analitica')renderAna(); renderAll();});
+  if(curTab==='juego'){zoom=8.5+Math.random()*.8;init3D();resize3D()} if(curTab==='analitica')renderAna(); renderAll();});
 function sparks(x,y,txt,color){for(let i=0;i<14;i++){const s=document.createElement('div');s.className='spark';s.textContent=txt;
   s.style.left=(x+(Math.random()-.5)*90)+'px';s.style.top=(y+(Math.random()-.5)*70)+'px';s.style.color=color;s.style.fontSize=(14+Math.random()*20)+'px';
   document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
 function emoCounts(k=todayKey()){const c={};(S.days[k]?.emo||[]).forEach(e=>c[e.id]=(c[e.id]||0)+1);return c}
 function battleHTML(sorted,i,j){if(!sorted[i])return'';const a=sorted[i],b=sorted[j];
-  if(!b)return `<div style="background:${a[3]};width:100%"></div>`;
+  if(!b)return `<span class="end l" style="background:${a[3]}">${a[2]}</span><div style="background:repeating-linear-gradient(45deg,${a[3]} 0 14px,${a[3]}bb 14px 28px);width:100%;border-radius:999px"></div>`;
   const p=Math.round(a.n/(a.n+b.n)*100);
-  return `<div style="background:repeating-linear-gradient(45deg,${a[3]} 0 14px,${a[3]}cc 14px 28px);width:${p}%"></div><div style="background:repeating-linear-gradient(45deg,${b[3]} 0 14px,${b[3]}cc 14px 28px);width:${100-p}%"></div><span class="vs">VS</span>`}
+  return `<span class="end l" style="background:${a[3]}">${a[2]}</span><div style="background:repeating-linear-gradient(45deg,${a[3]} 0 14px,${a[3]}bb 14px 28px);width:${p}%"></div><div style="background:repeating-linear-gradient(45deg,${b[3]} 0 14px,${b[3]}bb 14px 28px);width:${100-p}%"></div><span class="vs" style="left:${p}%">VS</span><span class="end r" style="background:${b[3]}">${b[2]}</span>`}
 function renderHoy(){
-  const d=new Date();$('dateLine').textContent=d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})+' · '+Object.keys(day().done).length+'/'+S.habits.length+' hábitos · '+S.xp+' XP';
+  const d=new Date();const dn=d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+  $('dateLine').textContent='· '+dn.charAt(0).toUpperCase()+dn.slice(1);
+  const doneN=Object.keys(day().done).length;
+  $('xpPill').innerHTML='★ '+Math.min(100,doneN*8)+'/100 XP hoy · Saldo '+S.xp+' XP <b>Juego</b>';
   const y=new Date(Date.now()-864e5),yk=todayKey(y),yd=S.days[yk];
-  $('yesterday').innerHTML=yd?`<div class="card"><span class="sub">RESULTADO DE AYER · ${esc(S.petName).toUpperCase()}</span><div style="font-size:20px;font-weight:900;margin-top:5px">${Object.keys(yd.done).length}/${S.habits.length} hábitos · ${S.habits.length?Math.round(Object.keys(yd.done).length/S.habits.length*100):0}%</div></div>`:'';
+  $('yesterday').innerHTML=yd?`<div class="card yday"><div class="cloud">☁️</div><div><div class="lab">Resultado de ayer · ${esc(S.petName)}</div><div class="big">✓ ${Object.keys(yd.done).length}/${S.habits.length} hábitos · ${S.habits.length?Math.round(Object.keys(yd.done).length/S.habits.length*100):0}%</div><button class="btn" id="yMsgBtn">◯ Ver mensaje</button><div class="sub" id="yMsg" style="display:none;margin:10px 0 0">Ayer te moviste. Hoy se construye otra vez, un día a la vez.</div></div></div>`:`<div class="card yday"><div class="cloud">☁️</div><div><div class="lab">Resultado de ayer · ${esc(S.petName)}</div><div class="big">Empieza hoy</div><button class="btn" id="yMsgBtn">◯ Ver mensaje</button><div class="sub" id="yMsg" style="display:none;margin:10px 0 0">Un día a la vez. Arte para mejorarte.</div></div></div>`;
+  const yb=$('yMsgBtn');if(yb)yb.onclick=()=>{const m=$('yMsg');m.style.display=m.style.display==='none'?'':'none'};
   const c=emoCounts();
   $('emoGrid').innerHTML=EMOTIONS.map(([id,nm,fc,col])=>`<button class="emo" data-emo="${id}"><span class="face" style="background:${col}">${fc}</span>${nm}${c[id]?`<span class="n">×${c[id]}</span>`:''}</button>`).join('');
   document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=e=>{const em=EMOTIONS.find(x=>x[0]===b.dataset.emo);
@@ -240,12 +278,12 @@ function renderHoy(){
   $('battle2t').style.display=show2?'':'none';$('battle2').style.display=show2?'flex':'none';
   if(show2)$('battle2').innerHTML=battleHTML(rest,0,1);
   const emo=day().emo;
-  $('hoursInfo').textContent=emo.length?emo.length+' registros · última '+new Date(emo[emo.length-1].t).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}):'sin registros';
+  $('hoursInfo').textContent='Horas · '+(emo.length?emo.length+' registros · última '+new Date(emo[emo.length-1].t).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}):'sin registros');
   $('hoursList').innerHTML=emo.slice().reverse().map(e=>{const em=EMOTIONS.find(x=>x[0]===e.id);return `<div>${em[2]} ${em[1]} · ${new Date(e.t).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}</div>`}).join('');
   $('todayHabits').innerHTML=S.cats.map(cat=>{
     const hs=S.habits.filter(h=>h.cat===cat.id);if(!hs.length)return'';
-    return `<div class="cat-h"><h2>${esc(cat.nm)}</h2></div>`+hs.map(h=>habitBtn(h)).join('');
-  }).join('')+(()=>{const hs=S.habits.filter(h=>!S.cats.find(c=>c.id===h.cat));return hs.length?'<div class="cat-h"><h2>Sin tipo</h2></div>'+hs.map(h=>habitBtn(h)).join(''):''})();
+    return `<div class="cat-h"><h2>${esc(cat.nm)}</h2><span class="count">${hs.filter(h=>day().done[h.id]).length}/${hs.length}</span></div><div class="habit-grid">`+hs.map(h=>habitBtn(h)).join('')+'</div>';
+  }).join('')+(()=>{const hs=S.habits.filter(h=>!S.cats.find(c=>c.id===h.cat));return hs.length?'<div class="cat-h"><h2>Sin tipo</h2></div><div class="habit-grid">'+hs.map(h=>habitBtn(h)).join('')+'</div>':''})();
   bindHabits($('todayHabits'));
 }
 function habitBtn(h){const done=!!day().done[h.id];
@@ -262,7 +300,7 @@ function renderJuego(){
   const lv=S.xp<300?['Nivel 2 · Nubecita curiosa',300]:S.xp<1000?['Nivel 3 · Nube joven en ruta',1000]:S.xp<3000?['Nivel 4 · Nube pro',3000]:['Nivel Leyenda 👑',3000];
   $('petLevel').textContent=lv[0];$('petXP').textContent=S.xp+' XP en total';
   $('evoBar').style.width=Math.min(100,S.xp/lv[1]*100)+'%';
-  $('evoInfo').textContent=S.xp>=3000?'¡Leyenda!':('Faltan '+(lv[1]-S.xp)+' XP pa evolucionar');
+  $('evoInfo').textContent='';
   $('gameHabits').innerHTML=S.habits.map(h=>`<button class="chip ${day().done[h.id]?'done':''}" data-habit="${h.id}">${esc(h.ic||'⭐')} ${esc(h.nm)} ${day().done[h.id]?'✓ +8':'8 XP'}</button>`).join('');
   bindHabits($('gameHabits'));
   const un=ITEMS.filter(unlocked).length;
@@ -329,7 +367,7 @@ $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);save();renderAll();applyLook();alert('Respaldo importado en este dispositivo.')}catch(_){alert('Archivo no válido.')}})};
 function renderAll(){renderHoy();renderJuego();renderAdmin();if(curTab==='analitica')renderAna()}
 /* ===== Nubecita 3D (Three.js) ===== */
-let renderer,scene,camera,pet,parts={},actionUntil=0,actionKind='',rotY=0,rotVel=0,zoom=7.2,blinkT=0;
+let renderer,scene,camera,pet,parts={},actionUntil=0,actionKind='',rotY=0,rotVel=0,zoom=8.9,blinkT=0;
 function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.55})}
 function sph(r,c,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,22),mat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m}
 function init3D(){
@@ -370,7 +408,7 @@ function init3D(){
     camera.position.set(0,.25,zoom);camera.lookAt(0,-.05,0);
     renderer.render(scene,camera);})();
 }
-function resize3D(){if(!renderer)return;const st=$('stage'),w=st.clientWidth,h=Math.max(340,st.clientHeight);
+function resize3D(){if(!renderer)return;const st=$('stage'),w=st.clientWidth,h=st.clientHeight||430;
   renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize3D);
 function bindStage(){
@@ -391,7 +429,7 @@ function clearGroup(g){while(g&&g.children.length)g.remove(g.children[0])}
 function applyLook(preview){
   const look=preview||S.look;
   const bgItem=ITEMS.find(i=>i.id===look.fondos);
-  $('stage').style.background=bgItem?BGS[bgItem.nm]||'#8a4b21':'#8a4b21';
+  $('stage').style.background=bgItem?BGS[bgItem.nm]||'#24165e':'#24165e';
   if(!pet)return;
   const colItem=ITEMS.find(i=>i.id===look.colores);
   const col=colItem?COLORS[colItem.nm]||0xdbeafe:0xdbeafe;

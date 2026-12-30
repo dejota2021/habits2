@@ -1,4 +1,4 @@
-const CACHE = 'habits2-v1';
+const CACHE = 'habits2-v2-visual';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
