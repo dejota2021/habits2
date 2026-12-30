@@ -57,6 +57,7 @@ input,select{font:inherit;background:var(--surface);color:var(--txt);border:1px 
 .bar .end.l{left:-30px}.bar .end.r{right:-30px}
 .bar .vs{position:absolute;top:50%;transform:translate(-50%,-50%);background:#120826;border:2px solid #ffffff55;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:950;font-size:12px;z-index:3;animation:pulse 1.2s infinite alternate}
 @keyframes pulse{from{scale:1}to{scale:1.13}}
+.feel-t{text-align:center;font-weight:950;font-size:21px;letter-spacing:.3px;margin:2px 0 8px;color:var(--txt)}
 .battle-t{display:flex;align-items:center;gap:14px;text-align:center;font-weight:950;letter-spacing:1px;margin-top:16px;text-transform:uppercase}
 .battle-t:before,.battle-t:after{content:"";height:3px;flex:1;border-radius:99px;background:linear-gradient(90deg,transparent,#4c2a9e)}
 .battle-t:after{background:linear-gradient(90deg,#4c2a9e,transparent)}
@@ -129,6 +130,7 @@ input,select{font:inherit;background:var(--surface);color:var(--txt);border:1px 
   <div class="hoy-top">
     <div id="yesterday"></div>
     <div>
+      <div class="feel-t">¿Cómo te sientes hoy?</div>
       <div class="battle-t">Batalla de emociones</div>
       <div class="bar" id="battle1"></div>
       <div class="emo-grid" id="emoGrid"></div>
