@@ -337,10 +337,46 @@ $('surprise').onclick=()=>{ITEM_CATS.forEach(([cat])=>{const pool=ITEMS.filter(i
   if(pool.length)S.look[cat]=pool[Math.floor(Math.random()*pool.length)].id});save();applyLook();renderJuego();bubble('¡Sorpresa! Look nuevo con lo disponible ✨')};
 let bubbleTimer;
 function bubble(t){$('bubble').textContent=t;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,10000)}
-const MSGS=()=>['¡Hola! Soy '+S.petName+', tu nubecita curiosa. Tócame y vísteme con tu XP.',
- 'Un día a la vez. Arte para mejorarte.','Vas '+Object.keys(day().done).length+'/'+S.habits.length+'. Sigue, que el norte se construye hoy.',
- 'Agua, respirar, marcar emoción. Tú sabes.','Cada hábito es una gota. La nube se llena contigo.'];
-function rotateMsg(){const m=MSGS();S.msgIdx=((S.msgIdx||0)+1)%m.length;$('bubble').textContent=m[S.msgIdx];clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,10000)}
+function msgData(){const d=day(),done=Object.keys(d.done).length,total=S.habits.length;
+  const pending=S.habits.filter(h=>!d.done[h.id]);
+  const c=emoCounts();const top=EMOTIONS.map(e=>({nm:e[1],n:c[e[0]]||0})).sort((a,b)=>b.n-a.n)[0];
+  const hour=new Date().getHours();
+  return {done,total,pending:pending[0]?.nm||'descansar',left:Math.max(0,total-done),xp:S.xp,
+    emo:top&&top.n?top.nm.toLowerCase():'sin marcar',emoN:top?.n||0,
+    when:hour<12?'esta mañana':hour<19?'esta tarde':'esta noche',name:S.petName};}
+function genMsg(){
+  const x=msgData();
+  const openers=[
+    `Vas ${x.done}/${x.total}.`,`${x.done} de ${x.total}, ${x.name} contando.`,`Dato real: ${x.done}/${x.total} hoy.`,
+    `Te faltan ${x.left}.`,`${x.xp} XP y contando.`,`Emoción dominante: ${x.emo}${x.emoN?' ×'+x.emoN:''}.`,
+    `Confiesa: ¿${x.pending} o excusa nueva?`,`Pregunta seria: ¿quién manda hoy, tú o el sofá?`,
+    `Tú sabes cómo es esto.`,`Epa, sin drama.`,`Uffff, mírate.`,`Qué flow sería terminar hoy bien.`,
+    `La nube vio todo.`,`${x.when} todavía se puede.`,`Nadie viene a hacerlo por ti.`,`Tu yo de mañana está mirando.`];
+  const middles=[
+    `${x.pending}, ahora, sin negociar con la pereza.`,`Un hábito más y cambia el mood completo.`,
+    `Medio camino no es camino: ${x.pending}.`,`Si esperas motivación, llegas tarde a tu propia vida.`,
+    `Hazlo feo, hazlo corto, pero hazlo: ${x.pending}.`,`La disciplina también tiene flow.`,
+    `No necesitas sentirte listo pa empezar.`,`Arte para mejorarte, no para postergarte.`,
+    `Una gota más y la nube se llena.`,`El norte no se piensa: se marca.`,
+    `Cruel pero cierto: pensar no suma XP.`,`Optimista pero firme: sí puedes, y lo sabes.`,
+    `¿Team excusa o team ${x.pending}? Elige con acción.`,`Lo pequeño repetido vence a lo grande soñado.`,
+    `Respira, agua, y ${x.pending}. En ese orden.`,`Hoy no se ruega: se reconoce haciendo.`];
+  const closers=[
+    `Un día a la vez.`,`Sin compararte, sin rogarte.`,`Tú conectas, pero conectado a la acción.`,
+    `Marca y seguimos.`,`La nube cree en ti, pero no hace tus hábitos.`,`Epa. A darle.`,
+    `Mañana te lo agradece.`,`Esto también es música: ritmo diario.`,`Constancia > intensidad.`,
+    `Que el mood te siga a ti, no al revés.`,`Hazlo y me presumes.`,`Sin vapo de excusas hoy.`,
+    `Tu tesoro es lo que repites.`,`Recordar y hacer recordar empieza aquí.`,`Somos los que te cambiamos el mood.`];
+  const pool=[];
+  openers.forEach(o=>middles.forEach(m=>closers.forEach(c=>pool.push(o+' '+m+' '+c))));
+  if(!Array.isArray(S.msgHistory))S.msgHistory=[];
+  let fresh=pool.filter(m=>!S.msgHistory.includes(m));
+  if(!fresh.length){S.msgHistory=[];fresh=pool}
+  const pick=fresh[Math.floor(Math.random()*fresh.length)];
+  S.msgHistory.push(pick);if(S.msgHistory.length>400)S.msgHistory=S.msgHistory.slice(-400);
+  save();return pick;}
+const MSGS=()=>[genMsg()];
+function rotateMsg(){$('bubble').textContent=genMsg();clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,10000)}
 function renderAna(){
   let html='',totD=0,totH=0;
   for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=todayKey(d),dd=S.days[k];
