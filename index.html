@@ -336,7 +336,7 @@ $('clearLook').onclick=()=>{S.look={};save();applyLook();renderJuego()};
 $('surprise').onclick=()=>{ITEM_CATS.forEach(([cat])=>{const pool=ITEMS.filter(i=>i.cat===cat&&unlocked(i));
   if(pool.length)S.look[cat]=pool[Math.floor(Math.random()*pool.length)].id});save();applyLook();renderJuego();bubble('¡Sorpresa! Look nuevo con lo disponible ✨')};
 let bubbleTimer;
-function bubble(t){$('bubble').textContent=t;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,10000)}
+function bubble(t){$('bubble').textContent=t;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,30000)}
 function msgData(){const d=day(),done=Object.keys(d.done).length,total=S.habits.length;
   const pending=S.habits.filter(h=>!d.done[h.id]);
   const c=emoCounts();const top=EMOTIONS.map(e=>({nm:e[1],n:c[e[0]]||0})).sort((a,b)=>b.n-a.n)[0];
@@ -376,7 +376,7 @@ function genMsg(){
   S.msgHistory.push(pick);if(S.msgHistory.length>400)S.msgHistory=S.msgHistory.slice(-400);
   save();return pick;}
 const MSGS=()=>[genMsg()];
-function rotateMsg(){$('bubble').textContent=genMsg();clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,10000)}
+function rotateMsg(){$('bubble').textContent=genMsg();clearTimeout(bubbleTimer);bubbleTimer=setTimeout(rotateMsg,30000)}
 function renderAna(){
   let html='',totD=0,totH=0;
   for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=todayKey(d),dd=S.days[k];
